@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101820">
+<title>SAMSUNG MASTER LAB</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#101820;color:#eef5f7;font-family:Arial}
+header{padding:18px 0;color:#45dfad;font-weight:bold;font-size:19px}
+.hero,.panel{background:#1b2b35;border:1px solid #34504e;border-radius:18px;padding:20px;margin:16px 0}
+h1{font-size:24px}
+p{color:#aebfc5;line-height:1.8}
+input,button{width:100%;padding:15px;margin-top:12px;border-radius:10px;font-size:15px}
+input{background:#101b23;color:white;border:1px solid #45605e}
+button{background:#278d6d;color:white;border:0;font-weight:bold}
+#result{white-space:pre-wrap;line-height:2;color:#50e0ae;margin-top:15px}
+small{color:#8fa9a7}
+</style>
+</head>
+<body>
+<header>◈ SAMSUNG MASTER LAB</header>
+<section class="hero">
+<small>PROFESSIONAL SAMSUNG DIAGNOSTICS</small>
+<h1>مختبر صيانة Samsung</h1>
+<p>منصة مستقلة للتعرّف على موديلات Samsung وتشخيص الأجهزة المدعومة.</p>
+</section>
+<section class="panel">
+<h3>فحص موديل الهاتف</h3>
+<input id="model" placeholder="مثال: SM-A055F">
+<button onclick="scan()">بدء الفحص</button>
+<div id="result">جاهز للفحص.</div>
+</section>
+<section class="panel">
+<h3>نطاق الأجهزة المدعومة</h3>
+<p>Galaxy A05 إلى A15<br>Galaxy M05 إلى M15<br>Galaxy F05 إلى F15</p>
+</section>
+<script src="js/samsung-scanner.js"></script>
+<script>
+function scan(){
+ const value=document.getElementById('model').value;
+ const result=SamsungScanner.identify(value);
+ document.getElementById('result').textContent=result
+ ? 'تم التعرف على الجهاز بنجاح ✓\nالشركة: Samsung\nالسلسلة: Galaxy '+result.series+'\nالموديل: '+result.model
+ : 'الموديل غير مدعوم أو غير صحيح.';
+}
+</script>
+</body>
+</html>
