@@ -27,7 +27,9 @@ small{color:#8fa9a7}
 <p>منصة مستقلة للتعرّف على موديلات Samsung وتشخيص الأجهزة المدعومة.</p>
 </section>
 <section class="panel">
-<h3>فحص موديل الهاتف</h3>
+<h3>اكتشاف الهاتف تلقائياً</h3>
+<button onclick="detectPhone()">اكتشاف هاتفي</button>
+<h3>فحص موديل الهاتف يدوياً</h3>
 <input id="model" placeholder="مثال: SM-A055F">
 <button onclick="scan()">بدء الفحص</button>
 <div id="result">جاهز للفحص.</div>
@@ -37,6 +39,28 @@ small{color:#8fa9a7}
 <p>Galaxy A05 إلى A15<br>Galaxy M05 إلى M15<br>Galaxy F05 إلى F15</p>
 </section>
 <script src="js/samsung-scanner.js"></script>
+<script type="module">
+import { registerPlugin } from './js/capacitor.js';
+const DeviceInfo = registerPlugin('DeviceInfo');
+window.detectPhone = async function() {
+  const out = document.getElementById('result');
+  out.textContent = 'جارٍ قراءة معلومات الهاتف...';
+  try {
+    const info = await DeviceInfo.getInfo();
+    const model = info.model || '';
+    const detected = window.SamsungScanner.identify(model);
+    out.textContent =
+      'الشركة: ' + info.manufacturer +
+      '\\nالموديل: ' + model +
+      '\\nإصدار Android: ' + info.androidVersion +
+      '\\n' + (detected
+        ? 'هذا الهاتف ضمن موديلات Samsung المدعومة.'
+        : 'تمت قراءة الهاتف، لكنه ليس ضمن الموديلات المدعومة.');
+  } catch (e) {
+    out.textContent = 'تعذر الوصول إلى معلومات Android الأصلية. تأكد من تثبيت نسخة التطبيق الجديدة.';
+  }
+};
+</script>
 <script>
 function scan(){
  const value=document.getElementById('model').value;
